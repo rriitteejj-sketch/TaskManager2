@@ -49,3 +49,8 @@ def test_delete_task(client):
 
     assert response.status_code == 302
     assert len(tasks) == 0
+
+def test_add_empty_task(client):
+    client.post("/add", data={"task": "   "})
+
+    assert len(tasks) == 0
