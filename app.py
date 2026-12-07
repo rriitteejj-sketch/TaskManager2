@@ -12,7 +12,7 @@ def home():
 
 @app.route("/add", methods=["POST"])
 def add_task():
-    task_title = request.form.get("task")
+    task_title = request.form.get("task", "").strip()
 
     if task_title:
         tasks.append({
